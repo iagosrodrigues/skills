@@ -39,6 +39,10 @@ Bundled skills are sibling directories. Resolve them relative to this file as `.
 | Stale verification procedure or feature map | `maintain-verification-skill`, when maintenance is in scope. |
 | Demonstrated recurring agent mistake | `correct`: enforce prevention through structure or checks. It is not a generic fix-review-findings command. |
 | Long, unattended, or multi-phase work needing a trail | `show-me-your-work`: canonical decision log, evidence audit, and independent review. |
+| Post-implementation cleanup focused on the active diff | `simplify-diff`: trim overdefensive guards, one-off helpers, and redundant tests for net less code. |
+| Splitting a large diff into reviewable stacked commits | `incremental-commits`: stage coherent units with direct human-friendly messages and no unsolicited push. |
+| Untrusted bug report or security advisory to verify | `triage-bug`: challenge assumptions from first principles, build a minimal reproduction, and assess root cause or CVE need. |
+| Parallel worktrees orchestrated across Rex tabs | `rex-dispatch`: open named Rex tabs with live diff splits and commit each handoff only after approval. |
 
 If a sibling skill is unavailable, disclose it and perform the scoped task directly where possible. Preserve the distinction between direct execution and workflows requiring independent subagents; do not claim the missing workflow completed. Use supported runtime tools and model defaults, honoring explicit available choices without assuming personal model settings or vendor APIs.
 

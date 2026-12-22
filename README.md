@@ -61,6 +61,14 @@ agy plugin install https://github.com/iagosrodrigues/skills
 
 - [`unslop`](skills/unslop/SKILL.md) edits prose for clarity and specificity while preserving meaning, literal technical content, evidence, and uncertainty.
 
+- [`simplify-diff`](skills/simplify-diff/SKILL.md) runs a focused post-implementation pass over the current diff to achieve net less code while preserving behavior, allowing no worthwhile change as a valid outcome.
+
+- [`incremental-commits`](skills/incremental-commits/SKILL.md) splits completed work into stacked, human-reviewable commits with clear messages, without adding co-author trailers or pushing unless requested.
+
+- [`triage-bug`](skills/triage-bug/SKILL.md) skeptically evaluates bug reports and security advisories from first principles and builds minimal reproductions before proposing a fix.
+
+- [`rex-dispatch`](skills/rex-dispatch/SKILL.md) dispatches parallel handoffs across Rex tabs and git worktrees with side-by-side diff panes and a human-approved commit loop.
+
 Example request after loading `teach`:
 
 ```text
@@ -233,6 +241,38 @@ Example request after loading `unslop`:
 ```text
 Revise este texto para remover linguagem vaga, repetição e jargão desnecessário.
 Preserve os fatos, as condições, as referências e o grau de certeza.
+```
+
+Example request after loading `simplify-diff`:
+
+```text
+Passe o pente fino apenas no diff atual buscando simplificações com menos código líquido.
+Remova validações redundantes, helpers de uso único e testes sem valor, preservando o comportamento.
+Se não houver nada útil para simplificar, apenas diga que não há.
+```
+
+Example request after loading `incremental-commits`:
+
+```text
+Organize as alterações atuais em commits incrementais e revisáveis, empilhados em ordem lógica.
+Escreva mensagens diretas explicando o quê e o porquê, sem jargão, ponto-e-vírgula, travessão ou Co-Authored-By.
+Não faça push.
+```
+
+Example request after loading `triage-bug`:
+
+```text
+Analise este relato de bug (ou security advisory) com ceticismo, partindo dos primeiros princípios.
+Não assuma que a causa ou severidade descrita está correta.
+Construa uma reprodução mínima isolada e recomende uma correção geral, sem alterar o produto ainda.
+```
+
+Example request after loading `rex-dispatch`:
+
+```text
+Despache estes handoffs em paralelo no Rex usando worktrees isolados e split de diff à direita.
+Deixe tudo sem commitar para minha revisão e monte uma inbox T1..Tn.
+Só faça o commit e feche a aba correspondente depois que eu aprovar cada handoff.
 ```
 
 These skills use shared `SKILL.md` instructions for Codex, Claude Code, and Antigravity, without Cursor-specific tool names or model identifiers.
