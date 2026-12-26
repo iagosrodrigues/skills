@@ -42,7 +42,7 @@ Bundled skills are sibling directories. Resolve them relative to this file as `.
 | Post-implementation cleanup focused on the active diff | `simplify-diff`: trim overdefensive guards, one-off helpers, and redundant tests for net less code. |
 | Splitting a large diff into reviewable stacked commits | `incremental-commits`: stage coherent units with direct human-friendly messages and no unsolicited push. |
 | Untrusted bug report or security advisory to verify | `triage-bug`: challenge assumptions from first principles, build a minimal reproduction, and assess root cause or CVE need. |
-| Parallel worktrees orchestrated across Rex tabs | `rex-dispatch`: open named Rex tabs with live diff splits and commit each handoff only after approval. |
+| Parallel atomic worktrees orchestrated in waves across Rex tabs | `rex-dispatch`: break work into single-commit handoffs (~100–300 lines), dispatch unblocked waves with live diff splits, and commit only after approval. |
 
 If a sibling skill is unavailable, disclose it and perform the scoped task directly where possible. Preserve the distinction between direct execution and workflows requiring independent subagents; do not claim the missing workflow completed. Use supported runtime tools and model defaults, honoring explicit available choices without assuming personal model settings or vendor APIs.
 

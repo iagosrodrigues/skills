@@ -67,7 +67,7 @@ agy plugin install https://github.com/iagosrodrigues/skills
 
 - [`triage-bug`](skills/triage-bug/SKILL.md) skeptically evaluates bug reports and security advisories from first principles and builds minimal reproductions before proposing a fix.
 
-- [`rex-dispatch`](skills/rex-dispatch/SKILL.md) dispatches parallel handoffs across Rex tabs and git worktrees with side-by-side diff panes and a human-approved commit loop.
+- [`rex-dispatch`](skills/rex-dispatch/SKILL.md) dispatches atomic, single-commit handoffs in dependency waves across Rex tabs and git worktrees with side-by-side diff panes and a human-approved commit loop.
 
 Example request after loading `teach`:
 
@@ -270,9 +270,9 @@ Construa uma reprodução mínima isolada e recomende uma correção geral, sem 
 Example request after loading `rex-dispatch`:
 
 ```text
-Despache estes handoffs em paralelo no Rex usando worktrees isolados e split de diff à direita.
-Deixe tudo sem commitar para minha revisão e monte uma inbox T1..Tn.
-Só faça o commit e feche a aba correspondente depois que eu aprovar cada handoff.
+Quebre este plano em handoffs atômicos (um commit pequeno de ~100–300 linhas por tarefa, teto de ~400 linhas incluindo arquivos novos e testes) organizados em ondas de dependência.
+Despache apenas a onda desbloqueada no Rex com worktrees isolados, split de diff à direita e um passe de simplify-diff antes de cada entrega.
+Monte a inbox T1..Tn com a contagem real de linhas (+add/-del incluindo untracked) e só faça o commit e feche a aba correspondente depois da minha aprovação.
 ```
 
 These skills use shared `SKILL.md` instructions for Codex, Claude Code, and Antigravity, without Cursor-specific tool names or model identifiers.
